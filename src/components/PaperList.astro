@@ -1,0 +1,29 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { site } from '../site';
+import { url } from '../lib/posts';
+interface Props { papers: CollectionEntry<'papers'>[] }
+const papers = await Promise.all(Astro.props.papers.map(async (p) => ({ ...p.data, id: p.id, Abstract: (await render(p)).Content })));
+const href = (h: string) => (/^https?:/.test(h) ? h : url(h));
+const bibtex = (p: (typeof papers)[number]) => `@misc{${p.id},
+  author = {${p.authors.join(' and ')}},
+  title  = {${p.title}},
+  year   = {${p.date.getUTCFullYear()}},
+  note   = {${p.venue}}
+}`;
+---
+<ol class="refs" reversed>
+  {papers.map((p, i) => (
+    <li>
+      <span class="num" aria-hidden="true">[{papers.length - i}]</span>
+      <article>
+        <h3 lang={p.lang}>{p.title}</h3>
+        <p class="authors">{p.authors.map((a, j) => <>{j > 0 && ', '}{a === site.name ? <b>{a}</b> : a}</>)}</p>
+        <p class="meta"><i>{p.venue}</i>, {p.date.getUTCFullYear()}{p.draft && <b> (draft)</b>}</p>
+        <p class="links">{p.links.map((l) => <a href={href(l.href)}>{l.label}</a>)}</p>
+        <details><summary>Abstract</summary><div lang={p.lang}><p.Abstract /></div></details>
+        <details><summary>BibTeX</summary><pre><code>{bibtex(p)}</code></pre></details>
+      </article>
+    </li>
+  ))}
+</ol>

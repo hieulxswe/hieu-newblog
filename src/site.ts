@@ -13,6 +13,9 @@ export const site = {
   canonicalHome: 'https://hieulxswe.github.io',
 };
 
+/** Posts per page in the Writing list. */
+export const pageSize = 5;
+
 export const projects = [
   {
     name: 'ios-build-optimizer',

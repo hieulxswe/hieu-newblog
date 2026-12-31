@@ -3,9 +3,11 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
 import portrait from '../assets/hieu.jpg';
-import { site, projects } from '../site';
-import { getPosts, url } from '../lib/posts';
+import PaperList from '../components/PaperList.astro';
+import { site, projects, pageSize } from '../site';
+import { getPapers, getPosts, url } from '../lib/posts';
 const posts = await getPosts();
+const papers = await getPapers();
 const topics = ['iOS', 'Backend', 'C++', 'Life'].filter((t) => posts.some((p) => p.data.topic === t));
 ---
 <Base>
@@ -37,8 +39,16 @@ const topics = ['iOS', 'Backend', 'C++', 'Life'].filter((t) => posts.some((p) =>
       </div>
     </div>
     <PostList posts={posts} />
+    <nav class="pager" id="pager" aria-label="Pages" data-size={pageSize} hidden></nav>
     <p id="none" role="status" hidden>No posts match both filters. Choose All to see everything.</p>
   </section>
+
+  {papers.length > 0 && (
+    <section>
+      <div class="section-head"><h2>Papers</h2></div>
+      <PaperList papers={papers.slice(0, 3)} />
+    </section>
+  )}
 
   <section>
     <div class="section-head"><h2>Projects</h2></div>
@@ -52,24 +62,69 @@ const topics = ['iOS', 'Backend', 'C++', 'Life'].filter((t) => posts.some((p) =>
   </section>
 </Base>
 <script>
+  // Filters and page live in the URL (?topic=iOS&lang=vi&page=2), so Back and shared links work.
   const bar = document.getElementById('filters')!;
+  const pager = document.getElementById('pager')!;
   const none = document.getElementById('none')!;
-  const items = [...document.querySelectorAll<HTMLElement>('.refs > li')];
+  const size = Number(pager.dataset.size);
+  const items = [...bar.closest('section')!.querySelectorAll<HTMLElement>('.refs > li')];
   const buttons = [...bar.querySelectorAll<HTMLButtonElement>('button')];
-  const state: Record<string, string> = { topic: '', lang: '' };
-  bar.hidden = false;
+  const read = () => {
+    const q = new URLSearchParams(location.search);
+    const known = (key: string) => { const v = q.get(key) ?? ''; return buttons.some((b) => b.dataset.key === key && b.dataset.value === v) ? v : ''; };
+    return { topic: known('topic'), lang: known('lang'), page: Math.max(1, Math.trunc(Number(q.get('page'))) || 1) };
+  };
+  type State = ReturnType<typeof read>;
+  let state = read();
+
+  const href = (s: State) => {
+    const q = new URLSearchParams();
+    if (s.topic) q.set('topic', s.topic);
+    if (s.lang) q.set('lang', s.lang);
+    if (s.page > 1) q.set('page', String(s.page));
+    return location.pathname + (q.size ? `?${q}` : '');
+  };
+  const draw = () => {
+    const match = items.filter((li) => (!state.topic || li.dataset.topic === state.topic) && (!state.lang || li.dataset.lang === state.lang));
+    const pages = Math.max(1, Math.ceil(match.length / size));
+    state.page = Math.min(state.page, pages);
+    const shown = new Set(match.slice((state.page - 1) * size, state.page * size));
+    for (const li of items) li.hidden = !shown.has(li);
+    for (const b of buttons) b.setAttribute('aria-pressed', String(state[b.dataset.key as 'topic' | 'lang'] === b.dataset.value));
+    none.hidden = match.length > 0;
+    pager.hidden = pages < 2;
+    const link = (page: number, text: string, label: string) => {
+      const a = document.createElement('a');
+      a.href = href({ ...state, page });
+      a.dataset.page = String(page);
+      a.textContent = text;
+      a.setAttribute('aria-label', label);
+      if (page === state.page) a.setAttribute('aria-current', 'page');
+      return a;
+    };
+    pager.replaceChildren();
+    if (state.page > 1) pager.append(link(state.page - 1, 'Newer', 'Newer posts'));
+    for (let n = 1; n <= pages; n++) pager.append(link(n, String(n), `Page ${n}`));
+    if (state.page < pages) pager.append(link(state.page + 1, 'Older', 'Older posts'));
+  };
+  const go = (next: State) => { state = next; draw(); history.pushState(null, '', href(state)); };
+
   bar.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest('button');
     if (!b) return;
-    const key = b.dataset.key!, value = b.dataset.value!;
-    if (key === 'topic' && !value) state.lang = '';
-    state[key] = key === 'lang' && state.lang === value ? '' : value;
-    for (const x of buttons) x.setAttribute('aria-pressed', String(state[x.dataset.key!] === x.dataset.value));
-    let shown = 0;
-    for (const li of items) {
-      li.hidden = !((!state.topic || li.dataset.topic === state.topic) && (!state.lang || li.dataset.lang === state.lang));
-      if (!li.hidden) shown++;
-    }
-    none.hidden = shown > 0;
+    const value = b.dataset.value!;
+    if (b.dataset.key === 'lang') go({ ...state, lang: state.lang === value ? '' : value, page: 1 });
+    else go({ topic: value, lang: value ? state.lang : '', page: 1 });
   });
+  pager.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest('a');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    go({ ...state, page: Number(a.dataset.page) });
+    pager.querySelector<HTMLElement>('[aria-current]')?.focus({ preventScroll: true });
+    bar.closest('section')!.scrollIntoView();
+  });
+  addEventListener('popstate', () => { state = read(); draw(); });
+  bar.hidden = false;
+  draw();
 </script>

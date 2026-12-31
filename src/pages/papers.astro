@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import PaperList from '../components/PaperList.astro';
+import { getPapers } from '../lib/posts';
+const papers = await getPapers();
+---
+<Base title="Papers" canonical="/papers/">
+  <h1 class="page-title">Papers</h1>
+  {papers.length ? <PaperList papers={papers} /> : <p>No papers published yet.</p>}
+</Base>

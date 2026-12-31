@@ -1,12 +1,13 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { formatDate, url } from '../lib/posts';
+import { pageSize } from '../site';
 interface Props { posts: CollectionEntry<'posts'>[] }
 const { posts } = Astro.props;
 ---
 <ol class="refs" reversed>
   {posts.map((p, i) => (
-    <li data-topic={p.data.topic} data-lang={p.data.lang}>
+    <li data-topic={p.data.topic} data-lang={p.data.lang} hidden={i >= pageSize}>
       <span class="num" aria-hidden="true">[{posts.length - i}]</span>
       <article>
         <h3 lang={p.data.lang}><a href={url(`${p.id}/`)}>{p.data.title}</a></h3>
@@ -19,3 +20,4 @@ const { posts } = Astro.props;
     </li>
   ))}
 </ol>
+<noscript><style is:inline>.refs li[hidden] { display: grid !important; }</style></noscript>

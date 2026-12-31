@@ -3,6 +3,8 @@ import '@fontsource/stix-two-text/400.css';
 import '@fontsource/stix-two-text/400-italic.css';
 import '@fontsource/stix-two-text/600.css';
 import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/400-italic.css';
+import '@fontsource/jetbrains-mono/700.css';
 import '../styles/global.css';
 import { site } from '../site';
 import { url } from '../lib/posts';
@@ -14,6 +16,7 @@ const canonicalUrl = new URL(canonical, site.canonicalHome);
 const path = Astro.url.pathname;
 const nav = [
   { label: 'Writing', href: url(), on: path === url() || article },
+  { label: 'Papers', href: url('papers/'), on: path === url('papers/') },
   { label: 'Tags', href: url('tags/'), on: path === url('tags/') },
   { label: 'About', href: url('about/'), on: path === url('about/') },
 ];
