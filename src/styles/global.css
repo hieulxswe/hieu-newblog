@@ -12,7 +12,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
-body { margin: 0 auto; max-width: 54rem; padding: 0 1.5rem; background: var(--paper); color: var(--ink); font: 400 1.125rem/1.6 var(--serif); }
+body { margin: 0 auto; max-width: 62rem; padding: 0 1.5rem; background: var(--paper); color: var(--ink); font: 400 1.125rem/1.6 var(--serif); }
 a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: .18em; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 ::selection { background: var(--ink); color: var(--paper); }
@@ -31,7 +31,7 @@ p { margin: 0 0 1em; }
 [data-theme='dark'] .to-dark, :root:not([data-theme='dark']) .to-light { display: none; }
 
 .profile { display: grid; grid-template-columns: 200px 1fr; gap: 2.25rem; align-items: center; padding: 2.5rem 0 1rem; }
-.profile img { width: 100%; height: auto; display: block; border: 1px solid var(--ink); filter: grayscale(1); }
+.profile img { width: 100%; height: auto; display: block; border: 1px solid var(--ink); }
 .profile h1 { margin: 0 0 .5rem; font-size: 1.9rem; }
 .profile h1 span { font-weight: 400; color: var(--ink); }
 .profile p { margin-bottom: .7em; }
@@ -45,15 +45,19 @@ p { margin: 0 0 1em; }
 .refs { list-style: none; margin: 0; padding: 0; }
 .refs li { display: grid; grid-template-columns: 2.6rem 1fr; margin-bottom: 1.6rem; }
 .num { color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.4; }
-.refs h3, .project h3 { margin: 0; font-size: 1.2rem; line-height: 1.35; }
-.refs h3 a, .project h3 a { text-decoration: none; }
-.refs h3 a:hover, .project h3 a:hover { text-decoration: underline; }
+.refs h3, .projects h3 { margin: 0; font-size: 1.2rem; line-height: 1.35; }
+.refs h3 a, .projects h3 a { text-decoration: none; }
+.refs h3 a:hover, .projects h3 a:hover { text-decoration: underline; }
 .meta { margin: .1rem 0 .25rem; color: var(--ink); font-size: 1rem; }
 .abstract { margin: 0; max-width: 44rem; line-height: 1.5; }
-.project { padding-left: 2.6rem; }
 .refs .authors, .refs .links { margin: .1rem 0; }
 .refs details { margin-top: .2rem; }
 .refs details > :not(summary) { margin: .5rem 0 1rem; max-width: 44rem; }
+.projects { list-style: none; margin: 0; padding: 0; }
+.projects li { display: grid; grid-template-columns: 4rem 1fr; gap: 1.25rem; margin-bottom: 1.75rem; }
+.projects .icon { width: 4rem; height: 4rem; margin-top: .2rem; border: 1px solid var(--ink); border-radius: .9rem; }
+.projects span.icon { display: grid; place-items: center; font: 700 1rem var(--mono); }
+.projects .links { margin: .25rem 0 0; }
 .pager { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .5rem; }
 .pager a { min-width: 2.5rem; padding: .35rem .5rem; text-align: center; text-decoration: none; }
 .pager [aria-current] { background: var(--ink); color: var(--paper); }
@@ -76,6 +80,17 @@ p { margin: 0 0 1em; }
 .toc li::marker { color: var(--ink); }
 .toc a { text-decoration: none; }
 .toc a:hover { text-decoration: underline; }
+
+@media (min-width: 64rem) {
+  .paper.has-toc { max-width: none; display: grid; grid-template-columns: minmax(0, 42rem) 13rem; justify-content: space-between; }
+  .has-toc > * { grid-column: 1; min-width: 0; }
+  .has-toc > .toc { grid-column: 2; grid-row: 1 / span 3; align-self: start; position: sticky; top: 2rem; max-height: calc(100vh - 4rem); overflow-y: auto; margin-top: 3.25rem; padding: 0; border: 0; font-size: 1rem; }
+  .toc p { text-transform: uppercase; letter-spacing: .06em; }
+  .toc ol { list-style: none; padding: 0; border-left: 1px solid var(--ink); }
+  .toc li { margin: 0; }
+  .toc a { display: block; padding: .25rem 0 .25rem .9rem; border-left: 4px solid transparent; }
+  .toc [aria-current] { border-left-color: var(--ink); font-weight: 600; }
+}
 
 .prose { overflow-wrap: break-word; }
 .narrow { max-width: 42rem; }
@@ -120,11 +135,13 @@ body > footer { display: flex; justify-content: space-between; margin-top: 4rem;
 
 @media (max-width: 40rem) {
   body { padding: 0 1.1rem; }
+  .masthead { position: relative; }
+  .masthead nav { gap: 0 1.1rem; }
+  #theme { position: absolute; right: 0; top: 1.3rem; }
   .profile { grid-template-columns: 1fr; gap: 1.25rem; padding-top: 1.5rem; }
   .profile img { width: 130px; }
   .refs li { grid-template-columns: 2.4rem 1fr; }
-  .project { padding-left: 2.4rem; }
-  .index > div { grid-template-columns: 1fr; gap: .2rem; }
+    .index > div { grid-template-columns: 1fr; gap: .2rem; }
   .siblings { gap: 1rem; }
 }
 @media print { .masthead nav, .toc, .paper-foot, body > footer, .code button { display: none; } }

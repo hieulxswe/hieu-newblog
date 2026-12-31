@@ -17,6 +17,7 @@ const path = Astro.url.pathname;
 const nav = [
   { label: 'Writing', href: url(), on: path === url() || article },
   { label: 'Papers', href: url('papers/'), on: path === url('papers/') },
+  { label: 'Projects', href: url('projects/'), on: path === url('projects/') },
   { label: 'Tags', href: url('tags/'), on: path === url('tags/') },
   { label: 'About', href: url('about/'), on: path === url('about/') },
 ];

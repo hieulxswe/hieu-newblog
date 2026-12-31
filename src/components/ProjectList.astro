@@ -1,0 +1,26 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import type { Project } from '../site';
+import { url } from '../lib/posts';
+interface Props { projects: Project[] }
+const { projects } = Astro.props;
+const icons = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*.png', { eager: true });
+const icon = (name: string) => icons[`../assets/projects/${name}.png`].default;
+const href = (h: string) => (/^https?:/.test(h) ? h : url(encodeURI(h)));
+---
+<ul class="projects">
+  {projects.map((p) => (
+    <li>
+      {p.icon
+        ? <Image class="icon" src={icon(p.icon)} alt="" width={128} height={128} />
+        : <span class="icon" aria-hidden="true">&lt;/&gt;</span>}
+      <div>
+        <h3><a href={href(p.links[0].href)}>{p.name}</a></h3>
+        <p class="meta">{p.year}, <i>{p.kind}</i>, {p.category}</p>
+        <p class="abstract">{p.text}</p>
+        <p class="links">{p.links.map((l) => <a href={href(l.href)} aria-label={`${p.name}: ${l.label}`}>{l.label}</a>)}</p>
+      </div>
+    </li>
+  ))}
+</ul>

@@ -24,15 +24,15 @@ const bibtex = `@misc{${key},
 }`;
 ---
 <Base title={title} description={description} lang={lang} canonical={`/${post.id}/`} article>
-  <article class="paper">
+  <article class:list={['paper', { 'has-toc': toc.length > 1 }]}>
     <header class="paper-head">
       <h1>{title}</h1>
       <p class="byline">{site.name}</p>
       <p class="meta"><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>, <i>{topic}</i>, {readingMinutes(post.body)} min read{draft && <b> (draft)</b>}</p>
     </header>
-    {toc.length > 2 && (
+    {toc.length > 1 && (
       <nav class="toc" aria-label={vi ? 'Mục lục' : 'Contents'}>
-        <p>{vi ? 'Mục lục' : 'Contents'}</p>
+        <p>Contents</p>
         <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text.replace(/^\d+\.\s*/, '')}</a></li>)}</ol>
       </nav>
     )}
@@ -66,6 +66,28 @@ const bibtex = `@misc{${key},
     p.replaceWith(fig);
     fig.append(img, cap);
   });
+  // Mark the section being read in the sidebar.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))!);
+  let current = -2, queued = false;
+  const mark = () => {
+    queued = false;
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    let now = heads.findLastIndex((h) => h.getBoundingClientRect().top <= innerHeight * 0.25);
+    if (atEnd && scrollY > 0) now = heads.length - 1;
+    if (now === current) return;
+    current = now;
+    links.forEach((a, i) => (i === now ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+    const nav = document.querySelector<HTMLElement>('.toc')!;
+    const a = links[now];
+    if (a && nav.scrollHeight > nav.clientHeight) nav.scrollTop = a.offsetTop - nav.clientHeight / 2;
+  };
+  if (links.length) {
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(mark); } };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    mark();
+  }
   document.querySelectorAll<HTMLPreElement>('.paper pre').forEach((pre) => {
     const wrap = document.createElement('div');
     wrap.className = 'code';

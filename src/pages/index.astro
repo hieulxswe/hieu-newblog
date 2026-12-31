@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
 import portrait from '../assets/hieu.jpg';
+import ProjectList from '../components/ProjectList.astro';
 import PaperList from '../components/PaperList.astro';
 import { site, projects, pageSize } from '../site';
 import { getPapers, getPosts, url } from '../lib/posts';
@@ -51,14 +52,8 @@ const topics = ['iOS', 'Backend', 'C++', 'Life'].filter((t) => posts.some((p) =>
   )}
 
   <section>
-    <div class="section-head"><h2>Projects</h2></div>
-    {projects.map((p) => (
-      <div class="project">
-        <h3><a href={p.href}>{p.name}</a></h3>
-        <p class="meta"><i>{p.lang}</i></p>
-        <p class="abstract">{p.text}</p>
-      </div>
-    ))}
+    <div class="section-head"><h2>Projects</h2><a href={url('projects/')}>All projects</a></div>
+    <ProjectList projects={projects.slice(0, 3)} />
   </section>
 </Base>
 <script>

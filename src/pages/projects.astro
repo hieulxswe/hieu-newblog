@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectList from '../components/ProjectList.astro';
+import { projects } from '../site';
+---
+<Base title="Projects" description="iOS apps and open source projects by Hieu Xuan Leu." canonical="/projects/">
+  <h1 class="page-title">Projects</h1>
+  <ProjectList projects={projects} />
+</Base>
