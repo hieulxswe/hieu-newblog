@@ -9,15 +9,21 @@ import '../styles/global.css';
 import { site } from '../site';
 import { url } from '../lib/posts';
 
-interface Props { title?: string; description?: string; lang?: string; canonical?: string; article?: boolean }
-const { title, description = site.description, lang = 'en', canonical = '/', article = false } = Astro.props;
+interface Props { title?: string; description?: string; lang?: string; canonical?: string; article?: boolean; section?: string }
+const { title, description = site.description, lang = 'en', canonical = '/', article = false, section } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : site.name;
 const canonicalUrl = new URL(canonical, site.canonicalHome);
+const person = {
+  '@context': 'https://schema.org', '@type': 'Person', name: site.name, alternateName: site.alias,
+  url: site.canonicalHome, jobTitle: 'Software Engineer', worksFor: { '@type': 'Organization', name: 'Delegate Labs' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Sydney', addressCountry: 'AU' },
+  sameAs: site.links.map((l) => l.href),
+};
 const path = Astro.url.pathname;
 const nav = [
-  { label: 'Writing', href: url(), on: path === url() || article },
+  { label: 'Writing', href: url(), on: path === url() || section === 'Writing' },
   { label: 'Papers', href: url('papers/'), on: path === url('papers/') },
-  { label: 'Projects', href: url('projects/'), on: path === url('projects/') },
+  { label: 'Projects', href: url('projects/'), on: path === url('projects/') || section === 'Projects' },
   { label: 'Tags', href: url('tags/'), on: path === url('tags/') },
   { label: 'About', href: url('about/'), on: path === url('about/') },
 ];
@@ -37,6 +43,7 @@ const nav = [
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:url" content={canonicalUrl} />
     <meta name="twitter:card" content="summary" />
+    {path === url() && <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />}
     <script is:inline>
       (() => {
         let t = null;

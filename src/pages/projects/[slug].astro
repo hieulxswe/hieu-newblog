@@ -1,0 +1,24 @@
+---
+import { render } from 'astro:content';
+import Article from '../../components/Article.astro';
+import Base from '../../layouts/Base.astro';
+import { getProjects, readingMinutes, url } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  return (await getProjects()).map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const { Content, headings } = await render(project);
+const { title, description, period, role, stack, lang, links, draft } = project.data;
+---
+<Base title={title} description={description} lang={lang} canonical={`/projects/${project.id}/`} section="Projects" article>
+  <Article title={title} lang={lang} headings={headings}>
+    <Fragment slot="meta">
+      <p class="meta">{period}, <i>{role}</i>, {readingMinutes(project.body)} min read{draft && <b> (draft)</b>}</p>
+      <p class="meta">{stack.join(', ')}</p>
+      <p class="links">{links.map((l) => <a href={/^https?:/.test(l.href) ? l.href : url(l.href)}>{l.label}</a>)}</p>
+    </Fragment>
+    <Content />
+    <p slot="foot"><a href={url('projects/')}>All projects</a></p>
+  </Article>
+</Base>

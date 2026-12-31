@@ -1,0 +1,78 @@
+---
+import 'katex/dist/katex.min.css';
+import type { MarkdownHeading } from 'astro';
+import { site } from '../site';
+interface Props { title: string; lang: 'vi' | 'en'; headings: MarkdownHeading[] }
+const { title, lang, headings } = Astro.props;
+const vi = lang === 'vi';
+const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label');
+---
+<article class:list={['paper', { 'has-toc': toc.length > 1 }]}>
+  <header class="paper-head">
+    <h1>{title}</h1>
+    <p class="byline">{site.name}</p>
+    <slot name="meta" />
+  </header>
+  {toc.length > 1 && (
+    <nav class="toc" aria-label={vi ? 'Mục lục' : 'Contents'}>
+      <p>Contents</p>
+      <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text.replace(/^\d+\.\s*/, '')}</a></li>)}</ol>
+    </nav>
+  )}
+  <div class="prose" data-figure={vi ? 'Hình' : 'Figure'}><slot /></div>
+  <footer class="paper-foot"><slot name="foot" /></footer>
+</article>
+<script>
+  // Alt text doubles as a numbered caption; code blocks get a copy button.
+  const prose = document.querySelector<HTMLElement>('.prose')!;
+  const vi = document.documentElement.lang === 'vi';
+  let n = 0;
+  prose.querySelectorAll('img').forEach((img) => {
+    const p = img.parentElement;
+    if (!img.alt || p?.tagName !== 'P' || p.childNodes.length !== 1) return;
+    const fig = document.createElement('figure');
+    const cap = document.createElement('figcaption');
+    const label = document.createElement('b');
+    label.textContent = `${prose.dataset.figure} ${++n}. `;
+    cap.append(label, img.alt);
+    p.replaceWith(fig);
+    fig.append(img, cap);
+  });
+  // Mark the section being read in the sidebar.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))!);
+  let current = -2, queued = false;
+  const mark = () => {
+    queued = false;
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    let now = heads.findLastIndex((h) => h.getBoundingClientRect().top <= innerHeight * 0.25);
+    if (atEnd && scrollY > 0) now = heads.length - 1;
+    if (now === current) return;
+    current = now;
+    links.forEach((a, i) => (i === now ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+    const nav = document.querySelector<HTMLElement>('.toc')!;
+    const a = links[now];
+    if (a && nav.scrollHeight > nav.clientHeight) nav.scrollTop = a.offsetTop - nav.clientHeight / 2;
+  };
+  if (links.length) {
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(mark); } };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    mark();
+  }
+  document.querySelectorAll<HTMLPreElement>('.paper pre').forEach((pre) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'code';
+    pre.replaceWith(wrap);
+    const b = document.createElement('button');
+    b.type = 'button';
+    const idle = vi ? 'Chép' : 'Copy';
+    b.textContent = idle;
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.innerText); b.textContent = vi ? 'Đã chép' : 'Copied'; }
+      catch { b.textContent = vi ? 'Không chép được' : 'Copy failed'; }
+      setTimeout(() => (b.textContent = idle), 1600);
+    });
+    wrap.append(pre, b);
+  });
+</script>

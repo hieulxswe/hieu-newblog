@@ -54,10 +54,10 @@ p { margin: 0 0 1em; }
 .refs details { margin-top: .2rem; }
 .refs details > :not(summary) { margin: .5rem 0 1rem; max-width: 44rem; }
 .projects { list-style: none; margin: 0; padding: 0; }
-.projects li { display: grid; grid-template-columns: 4rem 1fr; gap: 1.25rem; margin-bottom: 1.75rem; }
-.projects .icon { width: 4rem; height: 4rem; margin-top: .2rem; border: 1px solid var(--ink); border-radius: .9rem; }
-.projects span.icon { display: grid; place-items: center; font: 700 1rem var(--mono); }
-.projects .links { margin: .25rem 0 0; }
+.projects li { margin-bottom: 1.6rem; }
+.apps { margin: 0; padding-left: 1.25rem; max-width: 44rem; }
+.apps li { margin: .4rem 0; }
+.paper-head .links { justify-content: center; margin: .5rem 0 0; }
 .pager { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .5rem; }
 .pager a { min-width: 2.5rem; padding: .35rem .5rem; text-align: center; text-decoration: none; }
 .pager [aria-current] { background: var(--ink); color: var(--paper); }

@@ -14,6 +14,11 @@ export async function getPapers() {
   return all.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
+export async function getProjects() {
+  const all = await getCollection('projects', (p) => import.meta.env.DEV || !p.data.draft);
+  return all.sort((a, b) => b.data.order - a.data.order);
+}
+
 export const formatDate = (d: Date) =>
   d.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 

@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import { shippedApps } from '../../site';
+import { getProjects } from '../../lib/posts';
+const projects = await getProjects();
+const rest = shippedApps.filter((a) => !projects.some((p) => p.id === a.slug));
+---
+<Base title="Projects" description="How I designed and built my projects: the problems, the decisions and their limits." canonical="/projects/">
+  <h1 class="page-title">Projects</h1>
+  <ProjectList projects={projects} />
+  {rest.length > 0 && (
+    <section>
+      <div class="section-head"><h2>On the App Store</h2></div>
+      <ul class="apps">
+        {rest.map((a) => <li><a href={a.href}>{a.name}</a> ({a.year}). {a.text}</li>)}
+      </ul>
+    </section>
+  )}
+</Base>

@@ -1,26 +1,15 @@
 ---
-import type { ImageMetadata } from 'astro';
-import { Image } from 'astro:assets';
-import type { Project } from '../site';
+import type { CollectionEntry } from 'astro:content';
 import { url } from '../lib/posts';
-interface Props { projects: Project[] }
+interface Props { projects: CollectionEntry<'projects'>[] }
 const { projects } = Astro.props;
-const icons = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*.png', { eager: true });
-const icon = (name: string) => icons[`../assets/projects/${name}.png`].default;
-const href = (h: string) => (/^https?:/.test(h) ? h : url(encodeURI(h)));
 ---
 <ul class="projects">
-  {projects.map((p) => (
+  {projects.map(({ id, data: p }) => (
     <li>
-      {p.icon
-        ? <Image class="icon" src={icon(p.icon)} alt="" width={128} height={128} />
-        : <span class="icon" aria-hidden="true">&lt;/&gt;</span>}
-      <div>
-        <h3><a href={href(p.links[0].href)}>{p.name}</a></h3>
-        <p class="meta">{p.year}, <i>{p.kind}</i>, {p.category}</p>
-        <p class="abstract">{p.text}</p>
-        <p class="links">{p.links.map((l) => <a href={href(l.href)} aria-label={`${p.name}: ${l.label}`}>{l.label}</a>)}</p>
-      </div>
+      <h3 lang={p.lang}><a href={url(`projects/${id}/`)}>{p.title}</a></h3>
+      <p class="meta">{p.period}, <i>{p.role}</i>, {p.stack.join(', ')}{p.draft && <b> (draft)</b>}</p>
+      <p class="abstract" lang={p.lang}>{p.description}</p>
     </li>
   ))}
 </ul>

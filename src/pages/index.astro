@@ -5,10 +5,11 @@ import PostList from '../components/PostList.astro';
 import portrait from '../assets/hieu.jpg';
 import ProjectList from '../components/ProjectList.astro';
 import PaperList from '../components/PaperList.astro';
-import { site, projects, pageSize } from '../site';
-import { getPapers, getPosts, url } from '../lib/posts';
+import { site, pageSize } from '../site';
+import { getPapers, getPosts, getProjects, url } from '../lib/posts';
 const posts = await getPosts();
 const papers = await getPapers();
+const projects = await getProjects();
 const topics = ['iOS', 'Backend', 'C++', 'Life'].filter((t) => posts.some((p) => p.data.topic === t));
 ---
 <Base>
