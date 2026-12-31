@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/posts';
+---
+<Base title="Page not found" canonical="/404.html">
+  <h1 class="page-title">Page not found</h1>
+  <p>This address doesn't match any page. <a href={url()}>See all writing</a>.</p>
+</Base>

@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPosts, url } from '../lib/posts';
+const posts = await getPosts();
+const tags = new Map<string, typeof posts>();
+for (const p of posts) for (const t of p.data.tags) tags.set(t, [...(tags.get(t) ?? []), p]);
+const sorted = [...tags].sort((a, b) => a[0].localeCompare(b[0]));
+---
+<Base title="Tags" canonical="/tags/">
+  <h1 class="page-title">Tags</h1>
+  <dl class="index">
+    {sorted.map(([tag, list]) => (
+      <div id={tag.replace(/\s+/g, '-')}>
+        <dt>{tag}</dt>
+        <dd>{list.map((p) => <a lang={p.data.lang} href={url(`${p.id}/`)}>{p.data.title}</a>)}</dd>
+      </div>
+    ))}
+  </dl>
+</Base>

@@ -1,0 +1,68 @@
+---
+import '@fontsource/stix-two-text/400.css';
+import '@fontsource/stix-two-text/400-italic.css';
+import '@fontsource/stix-two-text/600.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '../styles/global.css';
+import { site } from '../site';
+import { url } from '../lib/posts';
+
+interface Props { title?: string; description?: string; lang?: string; canonical?: string; article?: boolean }
+const { title, description = site.description, lang = 'en', canonical = '/', article = false } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : site.name;
+const canonicalUrl = new URL(canonical, site.canonicalHome);
+const path = Astro.url.pathname;
+const nav = [
+  { label: 'Writing', href: url(), on: path === url() || article },
+  { label: 'Tags', href: url('tags/'), on: path === url('tags/') },
+  { label: 'About', href: url('about/'), on: path === url('about/') },
+];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href={url('rss.xml')} />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary" />
+    <script is:inline>
+      (() => {
+        let t = null;
+        try { t = localStorage.getItem('theme'); } catch {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <a class="name" href={url()}>{site.name}</a>
+      <nav aria-label="Main">
+        {nav.map((n) => <a href={n.href} aria-current={n.on ? 'page' : undefined}>{n.label}</a>)}
+        <button type="button" id="theme" aria-label="Switch colour theme"><span class="to-dark">Dark</span><span class="to-light">Light</span></button>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <span>© {new Date().getFullYear()} {site.name}</span>
+      <span><a href={url('rss.xml')}>RSS</a></span>
+    </footer>
+    <script>
+      document.getElementById('theme')?.addEventListener('click', () => {
+        const root = document.documentElement;
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch {}
+      });
+    </script>
+  </body>
+</html>

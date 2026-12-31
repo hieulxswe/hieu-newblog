@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import portrait from '../assets/hieu.jpg';
+import { site, projects } from '../site';
+import { getPosts, url } from '../lib/posts';
+const posts = await getPosts();
+const topics = ['iOS', 'Backend', 'C++', 'Life'].filter((t) => posts.some((p) => p.data.topic === t));
+---
+<Base>
+  <section class="profile">
+    <Image src={portrait} alt="Portrait of Hieu Xuan Leu" width={400} height={400} loading="eager" />
+    <div>
+      <h1>{site.name} <span>({site.alias})</span></h1>
+      <p>I'm a software engineer at Delegate Labs in Sydney. I write about iOS, backend systems and C++, in Vietnamese and in English.</p>
+      <p>A good place to start is <a href={url('2026-06-21-apple-swift-kernel-kernelkit/')}>how Apple is bringing Swift into the kernel</a>, or <a href={url('ios-app-architecture-presentation-domain-data-layer/')}>how I separate UI, business logic and data in an iOS app</a>.</p>
+      <p class="links">
+        <a href={`mailto:${site.email}`}>Email</a>
+        {site.links.map((l) => <a href={l.href}>{l.label}</a>)}
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Writing</h2>
+      <div class="filters" id="filters" hidden>
+        <div role="group" aria-label="Topic">
+          <button type="button" data-key="topic" data-value="" aria-pressed="true">All</button>
+          {topics.map((t) => <button type="button" data-key="topic" data-value={t} aria-pressed="false">{t}</button>)}
+        </div>
+        <div role="group" aria-label="Language">
+          <button type="button" data-key="lang" data-value="vi" aria-pressed="false" aria-label="Vietnamese only">VI</button>
+          <button type="button" data-key="lang" data-value="en" aria-pressed="false" aria-label="English only">EN</button>
+        </div>
+      </div>
+    </div>
+    <PostList posts={posts} />
+    <p id="none" role="status" hidden>No posts match both filters. Choose All to see everything.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Projects</h2></div>
+    {projects.map((p) => (
+      <div class="project">
+        <h3><a href={p.href}>{p.name}</a></h3>
+        <p class="meta"><i>{p.lang}</i></p>
+        <p class="abstract">{p.text}</p>
+      </div>
+    ))}
+  </section>
+</Base>
+<script>
+  const bar = document.getElementById('filters')!;
+  const none = document.getElementById('none')!;
+  const items = [...document.querySelectorAll<HTMLElement>('.refs > li')];
+  const buttons = [...bar.querySelectorAll<HTMLButtonElement>('button')];
+  const state: Record<string, string> = { topic: '', lang: '' };
+  bar.hidden = false;
+  bar.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (!b) return;
+    const key = b.dataset.key!, value = b.dataset.value!;
+    if (key === 'topic' && !value) state.lang = '';
+    state[key] = key === 'lang' && state.lang === value ? '' : value;
+    for (const x of buttons) x.setAttribute('aria-pressed', String(state[x.dataset.key!] === x.dataset.value));
+    let shown = 0;
+    for (const li of items) {
+      li.hidden = !((!state.topic || li.dataset.topic === state.topic) && (!state.lang || li.dataset.lang === state.lang));
+      if (!li.hidden) shown++;
+    }
+    none.hidden = shown > 0;
+  });
+</script>
