@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import Article from '../components/Article.astro';
 import Base from '../layouts/Base.astro';
-import { site } from '../site';
+import { site, tabs } from '../site';
 import { formatDate, getPosts, readingMinutes, url } from '../lib/posts';
 
 export async function getStaticPaths() {
@@ -27,7 +27,7 @@ const bibtex = `@misc{${key},
     <p slot="meta" class="meta"><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>, <i>{topic}</i>, {readingMinutes(post.body)} min read{draft && <b> (draft)</b>}</p>
     <Content />
     <Fragment slot="foot">
-    <p class="tags">{tags.map((t) => <a href={`${url('tags/')}#${t.replace(/\s+/g, '-')}`}>{t}</a>)}</p>
+    {tabs.tags && tags.length > 0 && <p class="tags">{tags.map((t) => <a href={`${url('tags/')}#${t.replace(/\s+/g, '-')}`}>{t}</a>)}</p>}
     <details>
       <summary>{vi ? 'Trích dẫn bài này' : 'Cite this post'}</summary>
       <pre><code>{bibtex}</code></pre>

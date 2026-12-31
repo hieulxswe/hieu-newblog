@@ -45,7 +45,7 @@ const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label')
   const mark = () => {
     queued = false;
     const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
-    let now = heads.findLastIndex((h) => h.getBoundingClientRect().top <= innerHeight * 0.25);
+    let now = heads.findLastIndex((h) => h.getBoundingClientRect().top <= Math.max(160, innerHeight * 0.25));
     if (atEnd && scrollY > 0) now = heads.length - 1;
     if (now === current) return;
     current = now;

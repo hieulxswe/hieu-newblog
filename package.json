@@ -4,8 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "build": "npm run admin && astro build",
+    "preview": "astro preview",
+    "admin": "vite build --config admin/vite.config.mjs",
+    "predev": "test -f public/admin/cms/main.js || npm run admin"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
@@ -17,5 +19,8 @@
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0",
     "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@sveltia/cms": "^5.28.1"
   }
 }

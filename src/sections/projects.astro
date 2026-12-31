@@ -1,8 +1,8 @@
 ---
-import Base from '../../layouts/Base.astro';
-import ProjectList from '../../components/ProjectList.astro';
-import { shippedApps } from '../../site';
-import { getProjects } from '../../lib/posts';
+import Base from '../layouts/Base.astro';
+import ProjectList from '../components/ProjectList.astro';
+import { shippedApps } from '../site';
+import { getProjects } from '../lib/posts';
 const projects = await getProjects();
 const rest = shippedApps.filter((a) => !projects.some((p) => p.id === a.slug));
 ---

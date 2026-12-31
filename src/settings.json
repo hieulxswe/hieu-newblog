@@ -1,0 +1,16 @@
+{
+  "tabs": {
+    "papers": true,
+    "projects": true,
+    "tags": true,
+    "about": true
+  },
+  "pageSize": 5,
+  "apps": [
+    { "name": "Signature Nail Supply", "visible": true, "slug": "signature-nail-supply", "year": 2026, "href": "https://apps.apple.com/au/app/signature-nail-supply/id6789000563", "text": "A Shopify store app for nail products and salon furniture." },
+    { "name": "Ukilu POS", "visible": true, "slug": "ukilu-pos", "year": 2026, "href": "https://apps.apple.com/au/app/ukilu-pos-salon-booking/id6782265464", "text": "Point of sale and bookings for appointment-based businesses, on iPad and iPhone." },
+    { "name": "MedGo+", "visible": true, "slug": "medgo", "year": 2025, "href": "https://apps.apple.com/au/app/medgo/id6755626722", "text": "Clinic search by category, address and service." },
+    { "name": "Spendly", "visible": true, "slug": "spendly", "year": 2025, "href": "https://apps.apple.com/au/app/spendly/id6740171761", "text": "Personal finance: budgets, scheduled money, statement import and voice entry." },
+    { "name": "onZone", "visible": true, "slug": "onzone", "year": 2024, "href": "https://apps.apple.com/au/app/onzone/id6738125090", "text": "Alerts for speed cameras, red light cameras and school zones in New South Wales." }
+  ]
+}

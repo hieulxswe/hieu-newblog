@@ -4,8 +4,8 @@ authors: ["Hieu Xuan Leu", "Đồng tác giả"]
 venue: "Tên hội nghị, tạp chí hoặc Preprint"
 date: 2027-01-01
 lang: vi
+pdf: papers/ten-file.pdf
 links:
-  - { label: PDF, href: "papers/ten-file.pdf" }
   - { label: Code, href: "https://github.com/hieulxswe" }
 draft: true
 ---

@@ -5,11 +5,11 @@ import PostList from '../components/PostList.astro';
 import portrait from '../assets/hieu.jpg';
 import ProjectList from '../components/ProjectList.astro';
 import PaperList from '../components/PaperList.astro';
-import { site, pageSize } from '../site';
+import { site, pageSize, tabs } from '../site';
 import { getPapers, getPosts, getProjects, url } from '../lib/posts';
 const posts = await getPosts();
-const papers = await getPapers();
-const projects = await getProjects();
+const papers = tabs.papers ? await getPapers() : [];
+const projects = tabs.projects ? await getProjects() : [];
 const topics = ['iOS', 'Backend', 'C++', 'Life'].filter((t) => posts.some((p) => p.data.topic === t));
 ---
 <Base>
@@ -52,10 +52,10 @@ const topics = ['iOS', 'Backend', 'C++', 'Life'].filter((t) => posts.some((p) =>
     </section>
   )}
 
-  <section>
+  {projects.length > 0 && <section>
     <div class="section-head"><h2>Projects</h2><a href={url('projects/')}>All projects</a></div>
     <ProjectList projects={projects.slice(0, 3)} />
-  </section>
+  </section>}
 </Base>
 <script>
   // Filters and page live in the URL (?topic=iOS&lang=vi&page=2), so Back and shared links work.

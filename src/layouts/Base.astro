@@ -6,7 +6,7 @@ import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/400-italic.css';
 import '@fontsource/jetbrains-mono/700.css';
 import '../styles/global.css';
-import { site } from '../site';
+import { site, tabs } from '../site';
 import { url } from '../lib/posts';
 
 interface Props { title?: string; description?: string; lang?: string; canonical?: string; article?: boolean; section?: string }
@@ -21,12 +21,12 @@ const person = {
 };
 const path = Astro.url.pathname;
 const nav = [
-  { label: 'Writing', href: url(), on: path === url() || section === 'Writing' },
-  { label: 'Papers', href: url('papers/'), on: path === url('papers/') },
-  { label: 'Projects', href: url('projects/'), on: path === url('projects/') || section === 'Projects' },
-  { label: 'Tags', href: url('tags/'), on: path === url('tags/') },
-  { label: 'About', href: url('about/'), on: path === url('about/') },
-];
+  { label: 'Writing', href: url(), on: path === url() || section === 'Writing', show: true },
+  { label: 'Papers', href: url('papers/'), on: path === url('papers/'), show: tabs.papers },
+  { label: 'Projects', href: url('projects/'), on: path === url('projects/') || section === 'Projects', show: tabs.projects },
+  { label: 'Tags', href: url('tags/'), on: path === url('tags/'), show: tabs.tags },
+  { label: 'About', href: url('about/'), on: path === url('about/'), show: tabs.about },
+].filter((n) => n.show);
 ---
 <!doctype html>
 <html lang={lang}>

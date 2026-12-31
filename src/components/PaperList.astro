@@ -20,7 +20,7 @@ const bibtex = (p: (typeof papers)[number]) => `@misc{${p.id},
         <h3 lang={p.lang}>{p.title}</h3>
         <p class="authors">{p.authors.map((a, j) => <>{j > 0 && ', '}{a === site.name ? <b>{a}</b> : a}</>)}</p>
         <p class="meta"><i>{p.venue}</i>, {p.date.getUTCFullYear()}{p.draft && <b> (draft)</b>}</p>
-        <p class="links">{p.links.map((l) => <a href={href(l.href)}>{l.label}</a>)}</p>
+        <p class="links">{p.pdf && <a href={href(p.pdf)}>PDF</a>}{p.links.map((l) => <a href={href(l.href)}>{l.label}</a>)}</p>
         <details><summary>Abstract</summary><div lang={p.lang}><p.Abstract /></div></details>
         <details><summary>BibTeX</summary><pre><code>{bibtex(p)}</code></pre></details>
       </article>
