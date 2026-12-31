@@ -1,5 +1,6 @@
 import { readFileSync, rmSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
+import { codeBlocks, remarkMark } from './src/lib/code-blocks.mjs';
 import sitemap from '@astrojs/sitemap';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
@@ -38,8 +39,8 @@ export default defineConfig({
   devToolbar: { enabled: false },
   integrations: [sections, sitemap()],
   markdown: {
-    remarkPlugins: [remarkMath],
+    remarkPlugins: [remarkMath, remarkMark],
     rehypePlugins: [rehypeKatex],
-    shikiConfig: { theme: mono },
+    shikiConfig: { theme: mono, transformers: [codeBlocks] },
   },
 });

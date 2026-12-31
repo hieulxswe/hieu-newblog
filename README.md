@@ -20,6 +20,8 @@ Khi chạy local, mở `http://localhost:4321/admin/index.html` bằng Chrome v�
 ## Sửa bằng file
 
 - **Viết bài:** thêm file `.md` vào `src/content/posts/`. Tên file là URL. Xem mẫu ở `writing-guide.md`.
+- **Code:** ` ```swift title="Cache.swift" {2,5-7} ` hiện tên file và tô đậm dòng 2, 5 đến 7. Nút chép có sẵn.
+- **Highlight:** `==chữ cần tô==`.
 - **Đăng bài:** bỏ `draft: true` rồi push lên `main`. GitHub Actions tự build và deploy.
 - **Thêm paper:** tạo file `.md` trong `src/content/papers/` theo mẫu `sample.md`, PDF đặt trong `public/papers/`.
 - **Viết về dự án:** tạo file `.md` trong `src/content/projects/` theo mẫu `project-template.md`. App chưa có bài thì liệt kê ở `apps` trong `src/settings.json`.

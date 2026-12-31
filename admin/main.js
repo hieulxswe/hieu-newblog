@@ -10,7 +10,7 @@ const repo = !live ? 'hieu-newblog' : home === '/' ? `${owner}.github.io` : home
 const draft = { name: 'draft', label: 'Bản nháp', widget: 'boolean', default: true, hint: 'Bật: chưa đăng lên web. Tắt: đăng khi bấm Save.' };
 const lang = { name: 'lang', label: 'Ngôn ngữ', widget: 'select', options: [{ label: 'Tiếng Việt', value: 'vi' }, { label: 'English', value: 'en' }], default: 'en' };
 const day = { name: 'date', label: 'Ngày', widget: 'datetime', type: 'date', format: 'YYYY-MM-DD', default: '{{now}}' };
-const body = { name: 'body', label: 'Nội dung', widget: 'markdown', modes: ['raw', 'rich_text'] };
+const body = { name: 'body', label: 'Nội dung', widget: 'markdown', modes: ['raw', 'rich_text'], hint: 'Tô chữ: ==ý chính==. Tô dòng code: ghi {2,5-7} sau tên ngôn ngữ, ví dụ ```swift title="Cache.swift" {2,5-7}' };
 const links = {
   name: 'links', label: 'Link', widget: 'list', required: false, collapsed: true, summary: '{{label}}',
   fields: [{ name: 'label', label: 'Tên', widget: 'string' }, { name: 'href', label: 'Địa chỉ', widget: 'string' }],

@@ -60,19 +60,26 @@ const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label')
     addEventListener('resize', queue);
     mark();
   }
-  document.querySelectorAll<HTMLPreElement>('.paper pre').forEach((pre) => {
-    const wrap = document.createElement('div');
-    wrap.className = 'code';
-    pre.replaceWith(wrap);
+  document.querySelectorAll<HTMLElement>('.paper .code').forEach((block) => {
+    const pre = block.querySelector('pre')!;
     const b = document.createElement('button');
     b.type = 'button';
     const idle = vi ? 'Chép' : 'Copy';
+    let timer = 0;
     b.textContent = idle;
+    b.setAttribute('aria-live', 'polite');
     b.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(pre.innerText); b.textContent = vi ? 'Đã chép' : 'Copied'; }
-      catch { b.textContent = vi ? 'Không chép được' : 'Copy failed'; }
-      setTimeout(() => (b.textContent = idle), 1600);
+      try {
+        await navigator.clipboard.writeText(pre.textContent!.trimEnd());
+        b.textContent = vi ? 'Đã chép' : 'Copied';
+      } catch {
+        // No clipboard access: select the code so Cmd/Ctrl+C works.
+        getSelection()?.selectAllChildren(pre);
+        b.textContent = vi ? 'Bấm ⌘/Ctrl+C' : 'Press ⌘/Ctrl+C';
+      }
+      clearTimeout(timer);
+      timer = window.setTimeout(() => (b.textContent = idle), 1600);
     });
-    wrap.append(pre, b);
+    block.querySelector('.code-bar')!.append(b);
   });
 </script>

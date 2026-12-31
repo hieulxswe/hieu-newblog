@@ -20,7 +20,9 @@ $$
 
 ## Code
 
-```cpp
+Ghi ngôn ngữ ngay sau ba dấu backtick. Thêm `title="tên file"` để hiện tên file, và `{6-8}` để tô đậm dòng 6 đến 8. Có thể ghi nhiều đoạn như `{2,5-7}`.
+
+```cpp title="merge_sort.cpp" {6-8}
 #include <algorithm>
 #include <vector>
 
@@ -33,6 +35,12 @@ void merge_sort(std::vector<T>& v, std::size_t lo, std::size_t hi) {
     std::inplace_merge(v.begin() + lo, v.begin() + mid, v.begin() + hi);
 }
 ```
+
+## Highlight
+
+Bọc ý chính trong hai dấu bằng: ==merge sort luôn chạy trong O(n log n)==. Lệnh hoặc tên hàm thì dùng backtick, ví dụ `std::inplace_merge`; người đọc bấm một lần là chọn được cả cụm.
+
+> Trích dẫn hoặc lưu ý thì bắt đầu dòng bằng dấu lớn hơn.
 
 ## Hình
 

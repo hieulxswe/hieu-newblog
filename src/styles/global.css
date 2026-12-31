@@ -104,7 +104,9 @@ p { margin: 0 0 1em; }
 .prose figure img { margin: 0 auto .7rem; }
 .prose figcaption { text-align: center; font-size: 1rem; line-height: 1.45; color: var(--ink); }
 .prose figcaption b { color: var(--ink); font-weight: 600; }
-.prose blockquote { margin: 1.5rem 0; padding: 0 1.75rem; font-style: italic; }
+.prose blockquote { margin: 1.75rem 0; padding: .1rem 0 .1rem 1.4rem; border-left: 4px solid var(--ink); }
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
 .prose hr { border: 0; border-top: 1px solid var(--ink); margin: 2.5rem 0; }
 .prose table { display: block; overflow-x: auto; width: fit-content; max-width: 100%; margin: 1.75rem auto; border-collapse: collapse; border-block: 2px solid var(--ink); font-size: 1rem; }
 .prose th, .prose td { padding: .4rem .9rem; text-align: left; }
@@ -115,12 +117,21 @@ p { margin: 0 0 1em; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 code { font-family: var(--mono); font-size: .82em; font-variant-ligatures: none; }
-pre { margin: 0; padding: 1rem 1.1rem; overflow-x: auto; font-size: 1.02rem; line-height: 1.6; background: none !important; border: 1px solid var(--ink); tab-size: 4; }
-.code { position: relative; margin: 1.5rem 0; }
-.code button { position: absolute; top: .3rem; right: .3rem; padding: .15rem .6rem; background: var(--paper); font-size: .95rem; opacity: 0; }
-.code:hover button, .code button:focus-visible { opacity: 1; }
-@media (hover: none) { .code button { opacity: 1; } }
-.astro-code, .astro-code span { color: inherit !important; }
+/* One click selects a whole inline snippet. */
+:not(pre) > code { border: 1px solid var(--ink); padding: .08em .35em; -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-user-select: all; user-select: all; }
+a > code { -webkit-user-select: auto; user-select: auto; }
+mark { background: var(--ink); color: var(--paper); padding: .05em .3em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.code { margin: 1.75rem 0; border: 1px solid var(--ink); }
+.code-bar { display: flex; justify-content: space-between; align-items: stretch; gap: 1rem; min-height: 2.4rem; background: var(--ink); color: var(--paper); font: 700 .85rem/1.4 var(--mono); }
+.code-bar span { align-self: center; padding: .3rem 1.1rem; min-width: 0; overflow-wrap: anywhere; }
+.code-bar button { flex: none; min-width: 5.5rem; padding: 0 1.1rem; border-left: 1px solid var(--paper); color: var(--paper); font: inherit; }
+.code-bar button:hover { background: var(--paper); color: var(--ink); }
+.code-bar button:focus-visible { outline-color: var(--paper); outline-offset: -5px; }
+pre { margin: 0; padding: 1rem 1.1rem; overflow-x: auto; font-size: 1.08rem; line-height: 1.65; background: none !important; tab-size: 4; }
+pre code { display: block; width: max-content; min-width: 100%; }
+.astro-code .marked { display: inline-block; width: calc(100% + 2.2rem); min-height: 1.65em; margin: 0 -1.1rem; padding: 0 1.1rem; background: var(--ink); color: var(--paper) !important; }
+mark::selection, .marked::selection, .marked ::selection, .code-bar ::selection { background: var(--paper); color: var(--ink); }
+.astro-code, .astro-code span:not(.marked) { color: inherit !important; }
 
 .paper-foot { margin-top: 3rem; border-top: 1px solid var(--ink); padding-top: 1rem; }
 .tags { display: flex; flex-wrap: wrap; gap: .1rem 1rem; font-style: italic; }
@@ -144,4 +155,4 @@ body > footer { display: flex; justify-content: space-between; margin-top: 4rem;
     .index > div { grid-template-columns: 1fr; gap: .2rem; }
   .siblings { gap: 1rem; }
 }
-@media print { .masthead { position: static; } .masthead nav, .toc, .paper-foot, body > footer, .code button { display: none; } }
+@media print { .code-bar, mark, .marked { -webkit-print-color-adjust: exact; print-color-adjust: exact; } pre { white-space: pre-wrap; } pre code { width: auto; } .masthead { position: static; } .masthead nav, .toc, .paper-foot, body > footer, .code-bar button { display: none; } }
